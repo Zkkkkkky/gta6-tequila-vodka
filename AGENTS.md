@@ -1,29 +1,32 @@
 # Repository Guidelines
 
+## First Run for AI Assistants
+
+Read [README.md](README.md) and [the restore script](scripts/Restore-Preset.ps1) before setup. A fresh clone contains presets and launcher helpers. The game, runtime packages and generated configuration are separate dependencies.
+
+1. Inspect the requested installation and existing `launcher-config.json` first. Ask only for missing information. The README links to a user-supplied third-party page. Treat the link as unverified and prefer an existing local copy.
+2. Identify `paths.gameDir` by `game_scarlett_master.exe`. For `-InstallDir`, locate the matching launcher and runtime pair. If the configuration is missing, finish portable launcher setup first.
+3. Run the README checks and preview with `-WhatIf`. Report missing files, intended changes and the next step. Preserve bindings unless requested. Distinguish preview, applied settings and tested gameplay.
+
 ## Project Structure
 
-This repository stores Windows presets in `presets/tequila/` and `presets/vodka/`. The local installations are `Tequila-0.7.2/` (updated to 0.8.1) and `VODKA-0.9.2/`. Treat the launchers and their generated configuration as local dependencies. Keep changes scoped to the affected package.
+Windows presets live in `presets/tequila/` and `presets/vodka/`. Example installations use `Tequila-0.7.2/` (updated to 0.8.1) and `VODKA-0.9.2/`. Verify actual paths on each machine.
 
 - Keep compiled shaders in `shader-replace/` beside the runtime. Preserve the matching `D3D12/`, `dlss/`, and `streamline/` directories.
-- Tequila includes an optional native renderer in `native/`. VODKA includes Bash helpers and setup instructions in `linux/`.
 - Protect saves under `data/7952987A/saves/`. Keep personal settings, `backups/`, `cache/`, `logs/`, and `webview/` out of submissions.
 
 ## Build and Local Development
 
-There is no build step for the presets. Building a runtime requires its upstream source checkout.
+Presets require no build. Runtime builds require upstream source.
 
-Preview the restore script in PowerShell 7 with `./scripts/Restore-Preset.ps1 -InstallDir ./VODKA-0.9.2 -WhatIf`. Use a disposable directory when testing writes. Check that paths survive and that backups contain the original files.
+Preview in PowerShell 7 with `./scripts/Restore-Preset.ps1 -InstallDir ./VODKA-0.9.2 -WhatIf`. Test writes in a disposable directory. Verify path preservation and backups.
 
-From the workspace root, run `.\Tequila-0.7.2\tequila-launcher.exe` or `.\VODKA-0.9.2\vodka-launcher.exe` in PowerShell to open the corresponding launcher.
-
-From either package directory, run these checks before and after editing.
+From a configured package directory, check JSON syntax and preview D3D12 verification.
 
 ```powershell
 Get-Content -Raw .\launcher-config.json | ConvertFrom-Json | Out-Null
 .\scripts\get-runtimes.ps1 -Components D3D12 -WhatIf
 ```
-
-The first command checks JSON syntax. The second verifies installed D3D12 files and previews any needed download without changing files.
 
 ## Coding Style and Naming
 

@@ -2,6 +2,22 @@
 
 这份仓库保存两套 Windows 版兼容层的 **1440p 画质、启动参数和键鼠预设**，方便重装或换机后恢复。已有安装可以直接启动。刚克隆仓库的用户需要另备兼容层发行包和自己的游戏文件。
 
+## 让 AI 助手准备环境
+
+在克隆后的仓库根目录打开支持读取本地文件的 AI 助手，把下面这段话发给它。
+
+> 先读根目录的 AGENTS.md、README.md 和 scripts/Restore-Preset.ps1。请用中文帮我准备 Windows 运行环境。先只读检查现有文件和配置，区分游戏本体、兼容层安装目录和仓库预设。列出已具备的条件、缺失项和下一步。只询问无法从本机确定的信息。找到可用安装后，先用 -WhatIf 预览，告诉我会改哪些文件。保留现有键位和存档，等我确认后再应用预设。
+
+**刚克隆时**，`Tequila-0.7.2\` 只有中文启动脚本和便携标记，`VODKA-0.9.2\` 可能完全不存在。先按下文准备游戏和任意一套兼容层，无需同时安装两套。
+
+## 准备游戏本体
+
+- 已有 Xbox Series 版游戏文件时，优先使用本地副本。没有本地副本时，可参考仓库维护者提供的 [游戏本体获取页面（PTrip）](https://ptrip.net/zh-cn/bt/e37c7b91146a316e15bfb28c81b3420f4527d587/)。这是第三方链接，仓库未核验页面内容、文件完整性或版本。请仅使用有权使用的副本。
+- 将完整游戏目录放在仓库和兼容层安装目录之外。找到包含 `game_scarlett_master.exe` 的那一层，选作启动器的游戏目录。例如文件位于 `D:\Games\GTAVI\game\game_scarlett_master.exe` 时，选择 `D:\Games\GTAVI\game`。
+- `paths.gameDir` 指向游戏目录。`-InstallDir` 指向包含启动器和运行核心的兼容层目录。两个路径用途不同。
+
+## 选择兼容层
+
 | 项目 | Tequila 0.8.1 | VODKA 0.9.2 |
 | --- | --- | --- |
 | 本机目录 | `Tequila-0.7.2\`（升级后保留旧名） | `VODKA-0.9.2\` |
@@ -24,7 +40,7 @@ Tequila 0.8.1 的运行日志显示它会忽略 `path_tracing`、`standalone_rta
 
 ## 在新电脑上准备
 
-1. 安装 Git 和 PowerShell 7。使用有权访问此私有库的 GitHub 账号，在空目录的上一级执行以下命令。
+1. 准备 Windows 10/11 x64、支持 AVX2 的处理器、Git 和 PowerShell 7。两套预设面向 NVIDIA RTX 显卡，建议至少 8 GB 显存。另请核对所选版本对 DirectX 12、显卡及驱动的要求。使用有权访问此私有库的 GitHub 账号，在目标父目录执行以下命令。已经克隆的用户直接进入仓库根目录。
 
    ```powershell
    git clone https://github.com/Zkkkkkky/gta6-tequila-vodka.git
@@ -35,9 +51,25 @@ Tequila 0.8.1 的运行日志显示它会忽略 `path_tracing`、`standalone_rta
 3. 将程序分别解压到独立目录，保留启动器、主程序、`shader-replace\`、`scripts\` 和许可证。下面的命令沿用上表的目录名，也可以传入其他安装路径。Tequila 请把仓库中同目录的 `启动龙舌兰.cmd` 和空文件 `tequila-portable.txt` 放在启动器旁，并创建 `temp\`。VODKA 新安装请在首次启动前于启动器旁新建空文件 `vodka-portable.txt`。
 4. 打开启动器，选好本机游戏目录。将运行核心指向同一安装目录的 `tequila.exe` 或 `vodka.exe`，把数据和缓存分别设为该目录下的 `data\` 和 `cache\`。在 **Runtimes** 页面检查并安装所需组件，保存后关闭程序。确认启动器旁已生成 `launcher-config.json`。
 
+## 恢复前检查
+
+在仓库根目录打开 PowerShell 7，替换示例路径。可从已有的 `launcher-config.json` 中读取 `paths.gameDir`。下例检查 Tequila，使用 VODKA 时将前两行改为 `$name = 'vodka'` 和对应的安装目录。
+
+```powershell
+$name = 'tequila'
+$install = '.\Tequila-0.7.2'
+$game = 'D:\Games\GTAVI\game'
+Test-Path -LiteralPath (Join-Path $game 'game_scarlett_master.exe') -PathType Leaf
+foreach ($item in "$name-launcher.exe", "$name.exe", 'shader-replace', 'launcher-config.json') {
+    [pscustomobject]@{ Item = $item; Found = Test-Path -LiteralPath (Join-Path $install $item) }
+}
+```
+
+第一行结果为 `False` 时先核对游戏目录。缺少程序或着色器时检查发行包和解压层级。仅缺 `launcher-config.json` 时先完成启动器首次配置。文件存在只表示找到了路径，仍需在启动器检查运行库。
+
 ## 恢复预设
 
-关闭游戏和启动器，在仓库根目录打开 **PowerShell 7**。先运行对应的预览命令，检查目标目录。预览不会写入文件。
+关闭游戏和启动器，在仓库根目录打开 **PowerShell 7**。先运行对应的预览命令，检查目标目录。预览不会写入文件，也不会验证游戏目录、程序版本或运行库。
 
 ```powershell
 .\scripts\Restore-Preset.ps1 -InstallDir .\Tequila-0.7.2 -WhatIf
@@ -56,6 +88,8 @@ Tequila 0.8.1 的运行日志显示它会忽略 `path_tracing`、`standalone_rta
 - 把已有目标文件按原目录结构备份到安装目录的 `backups\preset-日期时间\`。
 - 将 `launch.json` 中的字段合并到启动器的 `launch`，保留原有路径和其他配置。请勿把 `launch.json` 当作整份启动器配置导入。
 - 替换 `data\7952987A\settings.ini`。传入 `-IncludeBindings` 时还会替换 `data\bindings.ini`。脚本不会写入存档。
+
+**验证结果**　记录脚本输出的备份目录，重新打开启动器确认游戏路径和分辨率。进入游戏后按 **F10** 核对画质。仅做过 `-WhatIf` 时应报告“预览通过”，尚未写入配置或验证游戏启动。
 
 **回退时**，关闭程序，把脚本打印的备份目录中的文件按相对路径复制回安装目录。若某个文件此前不存在，备份中也没有它，可将新建的文件先移出再启动。
 
