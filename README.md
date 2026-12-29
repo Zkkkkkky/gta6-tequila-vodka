@@ -40,7 +40,9 @@ Tequila 0.8.1 的运行日志显示它会忽略 `path_tracing`、`standalone_rta
 
 ## 在新电脑上准备
 
-1. 准备 Windows 10/11 x64、支持 AVX2 的处理器、Git 和 PowerShell 7。两套预设面向 NVIDIA RTX 显卡，建议至少 8 GB 显存。另请核对所选版本对 DirectX 12、显卡及驱动的要求。使用有权访问此私有库的 GitHub 账号，在目标父目录执行以下命令。已经克隆的用户直接进入仓库根目录。
+1. 准备 Windows 10/11 x64、支持 AVX2 的处理器、Git 和 PowerShell 7。两套预设面向 NVIDIA RTX 显卡，建议至少 8 GB 显存。另请核对所选版本对 DirectX 12、显卡及驱动的要求。
+
+   本仓库公开可读，无需登录 GitHub 即可克隆和拉取更新。普通访客可以在本地修改，不能直接推送到本仓库。首次使用时在目标父目录执行以下命令。已经克隆的用户直接进入仓库根目录。
 
    ```powershell
    git clone https://github.com/Zkkkkkky/gta6-tequila-vodka.git
