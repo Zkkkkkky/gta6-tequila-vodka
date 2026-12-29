@@ -1,0 +1,20 @@
+{
+  "console": "series-x",
+  "resolution": "2560x1440",
+  "skipIntro": true,
+  "dlssPreset": "default",
+  "rrPreset": "auto",
+  "dlssInt8": "off",
+  "rt": "hardware",
+  "prepareMode": "full",
+  "subrenderWorkers": 0,
+  "lazyPipelines": false,
+  "hidePipelineBanner": false,
+  "gameLanguage": "zh-CN",
+  "ultrawide": false,
+  "allowTearing": true,
+  "vsync": false,
+  "asyncCompute": true,
+  "weatherFix": false,
+  "rainFix": true
+}

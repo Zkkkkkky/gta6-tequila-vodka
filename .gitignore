@@ -1,0 +1,25 @@
+# This workspace also contains live installations. Admit only reviewed files.
+/*
+!/.gitignore
+!/.gitattributes
+!/AGENTS.md
+!/README.md
+!/提交记录.md
+!/scripts/
+/scripts/*
+!/scripts/Restore-Preset.ps1
+!/presets/
+/presets/*
+!/presets/tequila/
+!/presets/vodka/
+/presets/*/*
+!/presets/tequila/launch.json
+!/presets/tequila/settings.ini
+!/presets/tequila/bindings.ini
+!/presets/vodka/launch.json
+!/presets/vodka/settings.ini
+!/presets/vodka/bindings.ini
+!/Tequila-0.7.2/
+/Tequila-0.7.2/*
+!/Tequila-0.7.2/启动龙舌兰.cmd
+!/Tequila-0.7.2/tequila-portable.txt
